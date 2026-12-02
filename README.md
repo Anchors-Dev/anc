@@ -7,8 +7,8 @@
 
 | 스킬 | 설명 | 필요한 것 |
 |---|---|---|
-| [`office-api`](skills/office-api/SKILL.md) | 내 API 토큰(`ofc_…`)으로 인트라넷 REST API(`/api/v1`: 근무관리·영업·프로젝트·Task)를 직접 호출하는 방법과 규칙 | 환경변수 `OFFICE_API_URL`, `OFFICE_API_TOKEN` |
-| [`issue-triage`](skills/issue-triage/SKILL.md) | 현재 레포의 열린 GitHub 이슈를 분류·요약·수정 가치 점수화해 순위 리포트로 출력 (읽기 전용, 수정·코멘트·라벨 변경 없음) | `gh` CLI (`gh auth login`) |
+| [`anc`](skills/anc/SKILL.md) | 내 API 토큰(`ofc_…`)으로 인트라넷 REST API(`/api/v1`: 근무관리·영업·프로젝트·Task)를 직접 호출하는 방법과 규칙 | 환경변수 `OFFICE_API_URL`, `OFFICE_API_TOKEN` |
+| [`issue`](skills/issue/SKILL.md) | 인트라넷 Task 프로젝트의 열린 이슈를 `anc`(office-task MCP/REST)로 조회해 분류·요약·수정 가치 점수화한 순위 리포트로 출력 (읽기 전용, 소스는 GitLab 기준) | `anc` 스킬 설정(`OFFICE_API_URL`, `OFFICE_API_TOKEN`), (선택) `glab` CLI |
 
 ## 빠른 시작
 
@@ -28,7 +28,7 @@ npx skills add Anchors-Dev/anc
 
 | 목적 | 명령 |
 |---|---|
-| 특정 스킬만 설치 | `npx skills add Anchors-Dev/anc --skill office-api` |
+| 특정 스킬만 설치 | `npx skills add Anchors-Dev/anc --skill anc` |
 | 전역(사용자 단위) 설치 | `npx skills add Anchors-Dev/anc -g` |
 | 특정 에이전트에만 설치 | `npx skills add Anchors-Dev/anc -a claude-code` |
 | 전체 스킬·전체 에이전트, 질문 없이 | `npx skills add Anchors-Dev/anc --all` |
@@ -41,12 +41,12 @@ npx skills add Anchors-Dev/anc
 ```bash
 npx skills list                 # 설치된 스킬 목록
 npx skills update               # 최신 버전으로 갱신
-npx skills remove office-api    # 제거
+npx skills remove anc    # 제거
 ```
 
-## 사용 준비 (office-api)
+## 사용 준비 (anc)
 
-`office-api`는 환경변수 두 개가 있어야 동작한다. 없으면 스킬이 안내 후 멈춘다.
+`anc`는 환경변수 두 개가 있어야 동작한다. 없으면 스킬이 안내 후 멈춘다.
 
 1. 인트라넷 `내 메뉴 > API 토큰`(`/my-menu/api-token`)에서 토큰을 발급한다.
 2. 셸 프로필(`~/.zshrc` 등)이나 프로젝트의 `.env`(커밋 금지)에 설정한다.
@@ -81,12 +81,12 @@ export OFFICE_API_TOKEN="ofc_..."
 .claude/settings.local.json 작성 → gitignore 확인 → Claude Code 재시작 → 스킬이 $OFFICE_API_TOKEN 사용
 ```
 
-- 이 `env`는 Claude Code가 실행하는 명령에 전달되므로 `office-api`의 `curl … $OFFICE_API_TOKEN`이 그대로 동작한다.
+- 이 `env`는 Claude Code가 실행하는 명령에 전달되므로 `anc`의 `curl … $OFFICE_API_TOKEN`이 그대로 동작한다.
 - 아래 MCP 서버(`.mcp.json`의 `${OFFICE_API_TOKEN}` 참조)가 이 값을 읽는지는 확인하지 못했다. MCP는 `claude mcp add --env …`로 값을 직접 넘기는 방법이 확실하다.
 
 ## MCP 서버 (office-task)
 
-`mcp/`에는 Task 프로젝트·이슈를 읽고 쓰는 로컬 stdio MCP 서버(`office-task-mcp`, 도구 9개)가 들어 있다. `office-api` 스킬은 이 MCP가 연결돼 있으면 Task 작업에 MCP 도구를 먼저 쓰고, MCP에 없는 동작만 REST로 호출한다. `npx skills`는 MCP 서버를 설치하지 않으므로 별도로 등록한다. [uv](https://docs.astral.sh/uv/)가 필요하다.
+`mcp/`에는 Task 프로젝트·이슈를 읽고 쓰는 로컬 stdio MCP 서버(`office-task-mcp`, 도구 9개)가 들어 있다. `anc` 스킬은 이 MCP가 연결돼 있으면 Task 작업에 MCP 도구를 먼저 쓰고, MCP에 없는 동작만 REST로 호출한다. `npx skills`는 MCP 서버를 설치하지 않으므로 별도로 등록한다. [uv](https://docs.astral.sh/uv/)가 필요하다.
 
 ```bash
 claude mcp add office-task \
@@ -126,9 +126,9 @@ anc/
 │   ├── office_task_mcp/
 │   └── tests/
 └── skills/
-    ├── office-api/
+    ├── anc/
     │   └── SKILL.md
-    └── issue-triage/
+    └── issue/
         └── SKILL.md
 ```
 

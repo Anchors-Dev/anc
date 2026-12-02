@@ -1,9 +1,9 @@
 ---
-name: office-api
+name: anc
 description: 인트라넷(근무관리·영업·프로젝트·Task) REST API(/api/v1)를 내 API 토큰(Bearer, ofc_…)으로 직접 호출하는 방법과 규칙. Task 프로젝트·이슈는 office-task MCP 도구가 있으면 그것을 먼저 쓰고, 그 밖의 영역이나 MCP에 없는 동작일 때 이 skill로 curl 호출한다. 'API 토큰으로 호출', '인트라넷 API', '사내 API 호출', 'office api', '/api/v1', '토큰으로 조회' 같은 요청에 쓴다.
 ---
 
-# office-api — API 토큰으로 인트라넷 API 호출
+# anc — API 토큰으로 인트라넷 API 호출
 
 사용자가 `내 메뉴 > API 토큰`(`/my-menu/api-token`)에서 발급한 토큰으로 `/api/v1`을 호출한다. 토큰은 **발급자의 권한 그대로** 동작한다(범위 제한 없음).
 
