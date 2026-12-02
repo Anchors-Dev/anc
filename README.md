@@ -60,6 +60,30 @@ export OFFICE_API_TOKEN="ofc_..."
 - 읽기(GET)는 바로 실행하고, 쓰기·삭제는 에이전트가 사용자 확인을 받은 뒤 실행한다.
 - 로그인·비밀번호 변경·토큰 발급 경로는 토큰으로 호출할 수 없다.
 
+### Claude Code 프로젝트별 설정 (`.claude/settings.local.json`)
+
+셸 프로필 대신 프로젝트마다 따로 설정하려면 사용하는 프로젝트의 `.claude/settings.local.json`에 `env`로 넣는다. 이 파일은 개인용(커밋 대상 아님)이라 토큰을 두기에 맞다. 프로젝트 공용인 `.claude/settings.json`에는 토큰을 넣지 않는다.
+
+```json
+{
+  "env": {
+    "OFFICE_API_URL": "https://<인트라넷 주소>",
+    "OFFICE_API_TOKEN": "ofc_..."
+  }
+}
+```
+
+1. 프로젝트 루트에 `.claude/settings.local.json`을 만들고 위 내용을 넣는다. 이미 파일이 있으면 기존 키는 두고 `env`만 합친다.
+2. `.gitignore`에 `.claude/settings.local.json`이 있는지 확인한다. Claude Code가 이 파일을 만들 때 보통 자동으로 추가하지만, 직접 만들었다면 `git check-ignore .claude/settings.local.json`으로 확인한다.
+3. Claude Code를 다시 시작한다(실행 중인 세션에는 반영되지 않는다).
+
+```
+.claude/settings.local.json 작성 → gitignore 확인 → Claude Code 재시작 → 스킬이 $OFFICE_API_TOKEN 사용
+```
+
+- 이 `env`는 Claude Code가 실행하는 명령에 전달되므로 `office-api`의 `curl … $OFFICE_API_TOKEN`이 그대로 동작한다.
+- 아래 MCP 서버(`.mcp.json`의 `${OFFICE_API_TOKEN}` 참조)가 이 값을 읽는지는 확인하지 못했다. MCP는 `claude mcp add --env …`로 값을 직접 넘기는 방법이 확실하다.
+
 ## MCP 서버 (office-task)
 
 `mcp/`에는 Task 프로젝트·이슈를 읽고 쓰는 로컬 stdio MCP 서버(`office-task-mcp`, 도구 9개)가 들어 있다. `office-api` 스킬은 이 MCP가 연결돼 있으면 Task 작업에 MCP 도구를 먼저 쓰고, MCP에 없는 동작만 REST로 호출한다. `npx skills`는 MCP 서버를 설치하지 않으므로 별도로 등록한다. [uv](https://docs.astral.sh/uv/)가 필요하다.
