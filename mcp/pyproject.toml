@@ -1,0 +1,22 @@
+[project]
+name = "office-task-mcp"
+version = "0.1.0"
+description = "사내 Task(프로젝트·이슈)를 AI 도구에서 쓰게 하는 로컬 stdio MCP 서버. API 토큰으로 /api/v1 을 호출한다."
+requires-python = ">=3.12"
+dependencies = ["mcp>=2,<3", "httpx>=0.27"]
+
+[project.scripts]
+office-task-mcp = "office_task_mcp.server:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["office_task_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
