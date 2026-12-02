@@ -20,17 +20,17 @@ AI는 토큰 주인의 권한 그대로 동작합니다(범위 제한 없음).
 
 ## 3. 실행·등록
 
-[uv](https://docs.astral.sh/uv/)가 필요합니다. 저장소를 클론하지 않고 git에서 바로 실행합니다(private 저장소라 SSH 키 또는 `gh auth` 필요).
+[uv](https://docs.astral.sh/uv/)가 필요합니다. 저장소를 클론하지 않고 git에서 바로 실행합니다(HTTPS가 막힌 환경에서는 SSH 키가 필요합니다).
 
 ```bash
 # Claude Code에 등록
 claude mcp add office-task \
   --env OFFICE_API_URL=https://<인트라넷 주소> \
   --env OFFICE_API_TOKEN=ofc_여기에_토큰 \
-  -- uvx --from "git+ssh://git@github.com/Anchors-Dev/intranet-skill.git#subdirectory=mcp" office-task-mcp
+  -- uvx --from "git+ssh://git@github.com/Anchors-Dev/anc.git#subdirectory=mcp" office-task-mcp
 ```
 
-저장소를 클론해 둔 경우에는 마지막 줄을 `uv run --directory /절대/경로/intranet-skill/mcp office-task-mcp`로 바꿉니다.
+저장소를 클론해 둔 경우에는 마지막 줄을 `uv run --directory /절대/경로/anc/mcp office-task-mcp`로 바꿉니다.
 직접 실행해 보려면 `OFFICE_API_URL=… OFFICE_API_TOKEN=… uv run --directory mcp office-task-mcp` 입니다(stdio로 대기합니다).
 
 ## 4. 도구 9개와 서버 API 매핑

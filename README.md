@@ -1,4 +1,4 @@
-# intranet-skill
+# anc
 
 앵커스 인트라넷을 AI 에이전트(Claude Code 등)에서 쓰기 위한 스킬 모음 저장소다.
 [skills.sh](https://skills.sh)의 `npx skills` CLI로 어떤 프로젝트에서든 설치해 쓸 수 있다.
@@ -16,24 +16,23 @@
 
 ```bash
 # 1. 어떤 스킬이 있는지 확인
-npx skills add Anchors-Dev/intranet-skill --list
+npx skills add Anchors-Dev/anc --list
 
 # 2. 설치 (대화형으로 대상 에이전트 선택)
-npx skills add Anchors-Dev/intranet-skill
+npx skills add Anchors-Dev/anc
 ```
 
-> 이 저장소는 private이다. 설치하는 컴퓨터에 GitHub 접근 권한(`gh auth login` 또는 SSH 키)이 있어야 한다.
-> HTTPS로 안 되면 SSH 주소를 쓴다: `npx skills add git@github.com:Anchors-Dev/intranet-skill.git`
+> 이 저장소는 public이라 별도 인증 없이 설치된다. HTTPS가 막힌 환경에서는 SSH 주소를 쓴다: `npx skills add git@github.com:Anchors-Dev/anc.git`
 
 ## 설치 옵션
 
 | 목적 | 명령 |
 |---|---|
-| 특정 스킬만 설치 | `npx skills add Anchors-Dev/intranet-skill --skill office-api` |
-| 전역(사용자 단위) 설치 | `npx skills add Anchors-Dev/intranet-skill -g` |
-| 특정 에이전트에만 설치 | `npx skills add Anchors-Dev/intranet-skill -a claude-code` |
-| 전체 스킬·전체 에이전트, 질문 없이 | `npx skills add Anchors-Dev/intranet-skill --all` |
-| 심볼릭 링크 대신 파일 복사 | `npx skills add Anchors-Dev/intranet-skill --copy` |
+| 특정 스킬만 설치 | `npx skills add Anchors-Dev/anc --skill office-api` |
+| 전역(사용자 단위) 설치 | `npx skills add Anchors-Dev/anc -g` |
+| 특정 에이전트에만 설치 | `npx skills add Anchors-Dev/anc -a claude-code` |
+| 전체 스킬·전체 에이전트, 질문 없이 | `npx skills add Anchors-Dev/anc --all` |
+| 심볼릭 링크 대신 파일 복사 | `npx skills add Anchors-Dev/anc --copy` |
 
 프로젝트 설치는 해당 프로젝트에서만, `-g` 전역 설치는 모든 프로젝트에서 스킬이 보인다.
 
@@ -69,7 +68,7 @@ export OFFICE_API_TOKEN="ofc_..."
 claude mcp add office-task \
   --env OFFICE_API_URL=https://<인트라넷 주소> \
   --env OFFICE_API_TOKEN=ofc_... \
-  -- uvx --from "git+ssh://git@github.com/Anchors-Dev/intranet-skill.git#subdirectory=mcp" office-task-mcp
+  -- uvx --from "git+ssh://git@github.com/Anchors-Dev/anc.git#subdirectory=mcp" office-task-mcp
 ```
 
 프로젝트 파일로 공유하려면 프로젝트 루트의 `.mcp.json`에 넣는다. 토큰은 환경변수로만 참조하고 파일에 쓰지 않는다.
@@ -79,7 +78,7 @@ claude mcp add office-task \
   "mcpServers": {
     "office-task": {
       "command": "uvx",
-      "args": ["--from", "git+ssh://git@github.com/Anchors-Dev/intranet-skill.git#subdirectory=mcp", "office-task-mcp"],
+      "args": ["--from", "git+ssh://git@github.com/Anchors-Dev/anc.git#subdirectory=mcp", "office-task-mcp"],
       "env": {
         "OFFICE_API_URL": "${OFFICE_API_URL}",
         "OFFICE_API_TOKEN": "${OFFICE_API_TOKEN}"
@@ -96,7 +95,7 @@ claude mcp add office-task \
 `npx skills`는 `skills/<스킬명>/SKILL.md`를 찾아 스킬로 인식한다.
 
 ```
-intranet-skill/
+anc/
 ├── README.md
 ├── mcp/                   # office-task MCP 서버 (Python, uv)
 │   ├── pyproject.toml
